@@ -17,6 +17,8 @@ chain2seq = {sid: (seq, nums)
 not_found = []
 mismatch = []
 
+string_idx = []
+
 for uid, ch, pos, w, m in zip(dataset.unique, dataset.chain, dataset.pdb_pos, dataset.wt, dataset.mut):
     seq, residx = chain2seq[ch]
     pos = str(pos).upper()
@@ -29,6 +31,7 @@ for uid, ch, pos, w, m in zip(dataset.unique, dataset.chain, dataset.pdb_pos, da
                          'wt': w, 'mut': m, 'seq_aa': seq[i],
                          'is_reverse': seq[i] == m})
     elif seq[i] == w:
+        string_idx.append(i)
         new_seq = seq[:i] + m + seq[i+1:]
         if len(new_seq) == len(seq):
             mut_sequences.append(new_seq)
@@ -41,6 +44,7 @@ mismatch = pd.DataFrame(mismatch)
 
 mutants = pd.DataFrame({'mut_id': dataset.unique,
                         'position': dataset.pdb_pos,
+                        'index': string_idx,
                         'wt': dataset.wt,
                         'mut': dataset.mut,
                         'sequence': mut_sequences})
