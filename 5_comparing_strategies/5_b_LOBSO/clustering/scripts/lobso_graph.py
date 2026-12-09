@@ -1,11 +1,14 @@
 import pandas as pd 
 
+# Import dataset
 data = pd.read_csv('../input/final_data.tsv', sep = '\t')
 del data['Unnamed: 0']
 
+# Infos: Complexes and Hold-out-proteins column
 complexes = data.Complex.to_list()
 old_out = data.out_protein.to_list()
 
+# Initialize a dictionary: for each complex, list of complexes only (not b.s. type) in the out column
 out = {}
 
 for complex_, old in zip(data.Complex, data.out_protein):
@@ -14,7 +17,7 @@ for complex_, old in zip(data.Complex, data.out_protein):
 for c in set(complexes):
     out[c] = list(set(out[c]))
 
-# Costruzione diretta degli archi
+# For each complex, an arch is built with each of the complexes in the out column corresponding to the original complex
 edges = set()
 
 nodes_in_edges = []
@@ -24,6 +27,7 @@ for complex_a, neighbours in out.items():
         edges.add(tuple(sorted((complex_a, complex_b))))
         nodes_in_edges.extend([complex_a, complex_b])
 
+# Identification of singletons
 nodes_in_edges = set(nodes_in_edges)
 not_edge = set(complexes) - nodes_in_edges
 for node in not_edge:
