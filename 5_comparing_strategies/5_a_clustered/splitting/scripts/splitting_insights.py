@@ -1,5 +1,7 @@
 import pandas as pd 
 import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # folds = [f"../output/training/fold_{i}.tsv" for i in range(1,6)]
 # ala_folds = [f"../output/training/alanine/to_alanine_{i}.tsv" for i in range(1,6)]
@@ -48,3 +50,25 @@ bias_stats = pd.DataFrame({'Fold': fold,
                            }) 
 
 bias_stats.to_csv('../output/split_bias.tsv', sep = '\t')
+
+SRV_x_PDB = s4169['pdb'].value_counts().to_dict()
+PDB_x_nsrv = {}
+n_srv = []
+pdb = []
+for key in SRV_x_PDB:
+  count = SRV_x_PDB[key]
+  n_srv.append(count)
+  pdb.append(key)
+  # Corrected logic: Always append the PDB_ID to the list for its SRV count
+  if count not in PDB_x_nsrv:
+    PDB_x_nsrv[count] = []
+  PDB_x_nsrv[count].append(key)
+
+counts = []
+pdbs = []
+for key in PDB_x_nsrv:
+  counts.append(key)
+  pdbs.append(len(PDB_x_nsrv[key]))
+
+variations_per_PDB = pd.DataFrame({'PDB_ID': pdb, 'SRVs': n_srv})
+PDB_per_variation_count = pd.DataFrame({'SRVs': counts, 'PDBs': pdbs})
