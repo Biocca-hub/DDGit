@@ -1,0 +1,3 @@
+prediction	target	label	fw_label	fw_prediction	out_fold
+0.025230523	-0.626	2I26_N_RN61S	2I26_N_SN61R	0.05001429	93
+0.01768184	0.03	2I26_N_VN30A	2I26_N_AN30V	0.027986068	93
