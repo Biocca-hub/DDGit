@@ -12,7 +12,7 @@ old_out = data.out_protein.to_list()
 out = {}
 
 for complex_, old in zip(data.Complex, data.out_protein):
-    out.setdefault(complex_, []).extend(s for s in old.split(',') if s in set(complexes))
+    out.setdefault(complex_, []).extend(s for s in old.split(',')) if s in set(complexes))
 
 for c in set(complexes):
     out[c] = list(set(out[c]))
@@ -45,7 +45,7 @@ print("Isolated complexes:", len(set(complexes) - nodes_in_edges))
 print("Edges:", len(connected))
 
 connected.to_csv(
-    '../output/out_proteins_graph.tsv',
+    '../output/lobso_graph.tsv',
     sep='\t',
     index=False
 )

@@ -92,13 +92,13 @@ plt.rcParams.update({
 
 fig, ax = plt.subplots(figsize=(10, 10))
 
-file = '../output/mcsm_predictions.tsv'
+file = '../output/mcsm_all_predictions.tsv'
 
-single_scatter(ax, pd.read_csv(file, sep='\t'), "mCSM-PPI2 predictions\n")
+single_scatter(ax, pd.read_csv(file, sep='\t'), "mCSM-PPI2 predictions on S8338\n")
 
 plt.tight_layout()
 
-plt.savefig(f"../output/mcsm_scatter.png",
+plt.savefig(f"../output/mcsm_all_scatter.png",
             dpi=600,
             bbox_inches="tight")
 

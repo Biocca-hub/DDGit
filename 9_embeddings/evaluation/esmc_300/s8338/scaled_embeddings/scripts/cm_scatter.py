@@ -144,7 +144,7 @@ fig, axes = plt.subplots(2, 4, figsize=(40, 20))
 
 for col, (split, name) in enumerate(zip(splits, split_names)):
 
-    df = pd.read_csv(f"../output/predictions_{split}.tsv", sep="\t")
+    df = pd.read_csv(f"../output/predictions_s8338_{split}.tsv", sep="\t")
 
     single_confusion(axes[0, col], df, f"{name} split")
     single_scatter(axes[1, col], df, f"{name} split\n")
@@ -153,5 +153,5 @@ fig.suptitle("Classification (ΔΔG sign) and regression performance per split\n
              fontsize=30)
 
 plt.tight_layout()
-plt.savefig("../output/cm_scatter_all_splits.png", dpi=600, bbox_inches="tight")
+plt.savefig("../output/cm_scatter_all_s8338.png", dpi=600, bbox_inches="tight")
 plt.close()
